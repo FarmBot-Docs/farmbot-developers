@@ -4,6 +4,58 @@ slug: "pins"
 description: "List of pin Lua functions in FarmBot OS"
 ---
 
+# get_peripheral(params)
+
+**Get a peripheral** by the given `id`, `pin`, `mode`, `label`, or `type`. Accepts a table of filters; when multiple filters are provided, all must match. Returns a table with the peripheral's `id`, `pin`, `mode`, `label`, and `type`. Returns `nil` if no matching peripheral exists.
+
+The `mode` must be either `0` for `digital` or `1` for `analog`.
+
+```lua
+-- Get a peripheral by its type
+peripheral = get_peripheral{type = "water"}
+if peripheral then
+  toast(peripheral.label)
+end
+```
+
+```lua
+-- Get the water peripheral by its type and turn it on
+peripheral = get_peripheral({type = "water"})
+if peripheral then
+  on(peripheral.pin)
+end
+```
+
+```lua
+-- Get a peripheral by its label and pin
+peripheral = get_peripheral({label = "Lighting", pin = 7})
+if peripheral then
+  toggle_pin(peripheral.pin)
+end
+```
+
+# get_sensor(params)
+
+**Get a sensor** by the given `id`, `pin`, `mode`, `label`, or `type`. Accepts a table of filters; when multiple filters are provided, all must match. Returns a table with the sensor's `id`, `pin`, `mode`, `label`, and `type`. Returns `nil` if no matching sensor exists.
+
+The `mode` must be either `0` for `digital` or `1` for `analog`.
+
+```lua
+-- Get a sensor by its type
+sensor = get_sensor{type = "tool_verification"}
+if sensor then
+  toast(sensor.label)
+end
+```
+
+```lua
+-- Get the tool verification sensor by its type and read its pin
+sensor = get_sensor({type = "tool_verification"})
+if sensor then
+  pin_value = read_pin(sensor.pin)
+end
+```
+
 # new_sensor_reading(params)
 
 **Plots a sensor reading point** which can be viewed from the [sensors panel](https://my.farm.bot/app/designer/sensors). Accepts a table of parameters that include the X, Y, and Z coordinates of the reading (usually the FarmBot's current position), the pin number, the pin mode (analog or digital), the value, and the time in UTC at which the sensor was read at.
