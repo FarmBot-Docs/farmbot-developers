@@ -6,7 +6,7 @@ description: "List of pin Lua functions in FarmBot OS"
 
 # get_peripheral(params)
 
-**Get a peripheral** by the given `id`, `pin`, `mode`, `label`, or `type`. Accepts a table of filters; when multiple filters are provided, all must match. Returns a table with the peripheral's `id`, `pin`, `mode`, `label`, and `type`. Returns `nil` if no matching peripheral exists.
+**Get a peripheral** by the given `id`, `pin`, `mode`, `label`, or `type`. Accepts a table of filters; when multiple filters are provided, all must match. Returns a table with the peripheral's `id`, `pin`, `mode`, `label`, and `type`. Returns `nil` if no matching peripheral exists. `label` is also aliased as `name` for convenience.
 
 The `mode` must be either `0` for `digital` or `1` for `analog`.
 
@@ -36,7 +36,7 @@ end
 
 # get_sensor(params)
 
-**Get a sensor** by the given `id`, `pin`, `mode`, `label`, or `type`. Accepts a table of filters; when multiple filters are provided, all must match. Returns a table with the sensor's `id`, `pin`, `mode`, `label`, and `type`. Returns `nil` if no matching sensor exists.
+**Get a sensor** by the given `id`, `pin`, `mode`, `label`, or `type`. Accepts a table of filters; when multiple filters are provided, all must match. Returns a table with the sensor's `id`, `pin`, `mode`, `label`, and `type`. Returns `nil` if no matching sensor exists.  `label` is also aliased as `name` for convenience.
 
 The `mode` must be either `0` for `digital` or `1` for `analog`.
 

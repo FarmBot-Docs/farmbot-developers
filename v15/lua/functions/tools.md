@@ -25,7 +25,7 @@ find_home()
 
 # dispense(mL, params?)
 
-**Dispenses the given amount of liquid in milliliters**. Defaults to using the tool with type "watering_nozzle", its **WATER FLOW RATE (ML/S)** value, and the solenoid valve operated by pin `8`.
+**Dispenses the given amount of liquid in milliliters**. Defaults to using the tool with type "watering_nozzle", its **WATER FLOW RATE (ML/S)** value, and the solenoid valve operated by the peripheral pin of type "water".
 
 ```lua
 -- Dispense 100 mL of water using default values
@@ -117,7 +117,7 @@ end
 
 # mount_tool(tool)
 
-**Mounts the given tool** and pulls it out of its slot, taking into account the slot's direction. The tool slot must be stationary (`mount_stage = 0`) and have a slot direction.
+**Mounts the given tool** and pulls it out of its slot, taking into account the slot's direction. The tool slot must be stationary (`mount_stage = 0`) and have a slot direction, and the tool must be `utm_mountable`.
 
 {%
 include callout.html
@@ -149,7 +149,7 @@ mount_tool("My Tool")
 
 # verify_tool(params?)
 
-**Verifies if a tool is mounted to the UTM** by checking the UTM's tool verification pin as well as the **MOUNTED TOOL** field in FarmBot's state tree. Returns `true` if a tool is mounted or `false` if no tool is mounted.
+**Verifies if a tool is mounted to the UTM** by checking the UTM's tool verification pin as well as the **MOUNTED TOOL** field in FarmBot's state tree. Returns `true` if a tool is mounted or `false` if no tool is mounted. Uses the pin of the sensor of type "tool_verification".
 
 If an `id`, `type`, or `name` is provided in the `params` table, `verify_tool` returns `false` if the mounted tool does not match. All provided fields must match.
 
